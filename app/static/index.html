@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Notefold · Local AI notebook</title>
+  <link rel="icon" href="/static/mark.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+  <symbol id="note" viewBox="0 0 24 24"><path d="M5 3h14a1 1 0 0 1 1 1v11l-6 6H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM14 21v-5a1 1 0 0 1 1-1h5M8 8h8m-8 4h4"/></symbol>
+  <symbol id="spark" viewBox="0 0 24 24"><path d="M10 3Q10 12 2 13Q10 14 10 22Q11 14 19 13Q11 12 10 3ZM19 2v6m-3-3h6"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l3 2"/></symbol>
+  <symbol id="add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="find" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+  <symbol id="bin" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#notes"><img src="/static/mark.svg" alt="" width="37" height="37">Notefold</a>
+    <nav aria-label="Main">
+      <a href="#notes"><svg><use href="#note"/></svg>Notes</a>
+      <a href="#ask"><svg><use href="#spark"/></svg>Ask Llama</a>
+      <a href="#history"><svg><use href="#clock"/></svg>History</a>
+    </nav>
+    <a class="docs" href="/docs" target="_blank" rel="noopener">API docs <svg><use href="#out"/></svg></a>
+  </div>
+</header>
+<main class="wrap">
+  <section id="collection">
+    <div class="heading">
+      <h1 id="heading">My notes</h1>
+      <label class="search"><svg><use href="#find"/></svg><input id="filter" type="search" aria-label="Search" maxlength="200" placeholder="Search notes"></label>
+      <button id="new" class="primary"><svg><use href="#add"/></svg>New note</button>
+    </div>
+    <div id="items" aria-live="polite"></div>
+    <button hidden id="more" class="secondary">Load more</button>
+  </section>
+  <section id="ask" hidden>
+    <div id="askheading"><h1>Ask Llama</h1><p>Each question starts fresh. Answers are saved in <a href="#history">History</a>.</p></div>
+    <form id="prompt">
+      <label for="question" class="sr">Your question</label>
+      <textarea id="question" rows="4" maxlength="4000" required placeholder="What would you like to understand?"></textarea>
+      <div class="actions">
+        <span id="model"></span>
+        <button class="primary" id="send">Ask Llama <svg><use href="#arrow"/></svg></button>
+      </div>
+    </form>
+    <div id="modelwarn" hidden></div>
+    <div id="ideas">
+      <p>Try a question</p>
+      <button>Explain CRUD in one sentence.</button>
+      <button>What is the difference between POST and PUT?</button>
+      <button>How does SQLite save my notes?</button>
+    </div>
+    <div id="answer" aria-live="polite"></div>
+  </section>
+  <p id="error" role="alert" hidden></p>
+</main>
+<footer class="wrap">
+  <span>Notefold <span class="separator">/</span> Local AI notebook</span>
+  <button id="check" title="Refresh local model status"><i></i><span>Checking Ollama…</span></button>
+</footer>
+<dialog id="editor" aria-labelledby="editor-title">
+  <form id="edit-form">
+    <div class="actions"><h2 id="editor-title">New note</h2>
+      <button class="icon" type="button" aria-label="Close editor" data-close><svg><use href="#close"/></svg></button>
+    </div>
+    <label for="title">Title</label>
+    <input id="title" required maxlength="200" placeholder="Give your note a title" autofocus>
+    <label for="content">Content</label>
+    <textarea id="content" rows="9" required maxlength="20000" placeholder="Write your note here…"></textarea>
+    <p role="alert" class="warning" hidden></p>
+    <div class="actions"><button class="secondary" type="button" data-close>Cancel</button>
+      <button class="primary" id="save">Save note</button></div>
+  </form>
+</dialog>
+<dialog id="confirm" aria-labelledby="confirm-title">
+  <h2 id="confirm-title">Delete this note?</h2>
+  <p>This removes it from your local database. You can’t undo this action.</p>
+  <p role="alert" class="warning" hidden></p>
+  <div class="actions"><button class="secondary" data-close>Cancel</button><button id="remove">Delete</button></div>
+</dialog>
+<div id="notice" role="status" hidden></div>
+</body>
+</html>

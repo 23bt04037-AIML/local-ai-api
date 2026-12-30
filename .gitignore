@@ -1,0 +1,26 @@
+# Local database, backups and configuration
+data/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+.env
+.env.*
+!.env.example
+*.log
+# Python environments and caches
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+# Local tools, models and OS metadata
+.ollama/
+*.gguf
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

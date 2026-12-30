@@ -1,0 +1,26 @@
+[Unit]
+Description=Local AI API - FastAPI notes and Llama Q&A
+Wants=ollama.service
+After=network.target ollama.service
+
+[Service]
+Type=simple
+User=YOUR_USERNAME
+WorkingDirectory=/home/YOUR_USERNAME/local-ai-api
+Environment=OLLAMA_MODEL=llama3.2:1b
+Environment=OLLAMA_TIMEOUT=300
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/home/YOUR_USERNAME/local-ai-api/venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --no-proxy-headers
+Restart=always
+RestartSec=3
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=local-ai-api
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
